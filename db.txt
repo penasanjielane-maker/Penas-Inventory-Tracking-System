@@ -1,0 +1,44 @@
+erDiagram
+    USERS {
+        int id PK
+        string username
+        string password_hash
+        string role
+    }
+    CATEGORIES {    
+        int id PK
+        string name
+        string description
+    }
+    PRODUCTS {
+        int id PK
+        string sku UK
+        string name
+        int category_id FK
+        int reorder_level
+        timestamp created_at
+    }
+    WAREHOUSES {
+        int id PK
+        string name
+        string location
+    }
+    STOCK {
+        int product_id PK, FK
+        int warehouse_id PK, FK
+        int quantity
+    }
+    TRANSACTIONS {
+        int id PK
+        int product_id FK
+        int warehouse_id FK
+        int change_amount
+        string transaction_type
+        timestamp created_at
+    }
+
+    CATEGORIES ||--o{ PRODUCTS : "contains"
+    PRODUCTS ||--o{ STOCK : "stored_at"
+    WAREHOUSES ||--o{ STOCK : "holds"
+    PRODUCTS ||--o{ TRANSACTIONS : "logs"
+    WAREHOUSES ||--o{ TRANSACTIONS : "originates_from"
